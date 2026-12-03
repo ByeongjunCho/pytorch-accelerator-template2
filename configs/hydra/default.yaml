@@ -1,0 +1,19 @@
+job:
+  chdir: false
+  config:
+    override_dirname:
+      exclude_keys:
+        - experiment
+        - paths.run_name
+        - paths.log_dir
+        - paths.root_dir
+        - paths.data_dir
+        - data.params.cache_dir
+        - ckpt_path
+
+run:
+  dir: ${paths.log_dir}/${model.name}/${now:%Y-%m-%d_%H-%M-%S_%f}-${run_label:${paths.run_name},${hydra.job.name}}
+
+sweep:
+  dir: ${hydra.run.dir}
+  subdir: ${hydra.job.num}-${run_label:${hydra.job.override_dirname},job}

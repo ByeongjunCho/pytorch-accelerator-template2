@@ -1,0 +1,4 @@
+root_dir: .
+data_dir: ${paths.root_dir}/data
+log_dir: ${paths.root_dir}/logs
+run_name: null # Falls back to the Hydra job (script) name.

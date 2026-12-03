@@ -1,0 +1,12 @@
+defaults:
+  - default
+  - _self_
+
+name: whisper
+mixed_precision: bf16
+test_after_fit: true
+generation:
+  every_n_epochs: 1
+  batch_limit: -1
+  max_new_tokens: 128
+  num_beams: 1

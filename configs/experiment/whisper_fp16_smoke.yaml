@@ -1,0 +1,13 @@
+# @package _global_
+defaults:
+  - whisper_smoke
+  - _self_
+
+experiment_name: whisper_librispeech_fp16_smoke
+model:
+  params:
+    dtype: float16
+trainer:
+  mixed_precision: fp16
+  fp16_initial_scale: 8192.0
+  limit_train_batches: 4

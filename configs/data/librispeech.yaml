@@ -1,0 +1,11 @@
+name: librispeech
+params:
+  cache_dir: ${oc.env:HOME}/.cache/huggingface/datasets
+  pretrained: ${model.params.pretrained}
+  revision: ${model.params.revision}
+  split_files: null # Set local split files for speaker-disjoint experiments.
+  local_files_only: ${model.params.local_files_only}
+  language: english
+  batch_size: 1
+  num_workers: 0
+  pin_memory: false

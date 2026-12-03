@@ -1,0 +1,15 @@
+# @package _global_
+defaults:
+  - whisper
+  - _self_
+
+experiment_name: whisper_librispeech_smoke
+trainer:
+  max_epochs: 1
+  limit_train_batches: 1
+  limit_val_batches: 1
+  limit_test_batches: 1
+  log_every_n_steps: 1
+  test_after_fit: false
+  generation:
+    batch_limit: 1

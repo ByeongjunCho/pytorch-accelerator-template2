@@ -1,0 +1,13 @@
+csv:
+  enabled: true
+tensorboard:
+  enabled: true
+wandb:
+  enabled: false
+  project: pytorch-accelerator-template
+  entity: null
+  name: null
+  group: null
+  id: null
+  resume: null
+  mode: online

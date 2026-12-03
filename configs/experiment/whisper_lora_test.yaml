@@ -1,0 +1,33 @@
+# @package _global_
+defaults:
+  - whisper
+  - _self_
+
+experiment_name: whisper_lora_test
+trainer:
+  max_epochs: 10
+  log_every_n_steps: 1
+  generation:
+    every_n_epochs: 2
+    batch_limit: 30
+
+early_stopping:
+  enabled: false
+
+optimizer:
+  name: adamw
+  params:
+    lr: 0.0001
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+    weight_decay: 0.01
+    amsgrad: false
+
+scheduler:
+  enabled: true
+  name: cosine_annealing
+  interval: epoch
+  params:
+    T_max: ${trainer.max_epochs} # Number of scheduler steps, in epochs here.
+    eta_min: 1.0e-6
+    last_epoch: -1 # Start a fresh scheduler unless resuming a checkpoint.

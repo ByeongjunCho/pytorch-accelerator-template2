@@ -1,0 +1,4 @@
+name: mnist_cnn
+params:
+  hidden_channels: 32
+  dropout: 0.1

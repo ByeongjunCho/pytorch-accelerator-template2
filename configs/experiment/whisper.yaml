@@ -1,0 +1,16 @@
+# @package _global_
+defaults:
+  - override /model: whisper_large_v3_turbo
+  - override /data: librispeech
+  - override /trainer: whisper
+
+experiment_name: whisper_librispeech
+optimizer:
+  params:
+    lr: 0.0001
+checkpoint:
+  monitor: val/loss # Primary validation loader (loader 1).
+  mode: min
+early_stopping:
+  monitor: val/loss # Primary validation loader (loader 1).
+  mode: min

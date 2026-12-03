@@ -1,0 +1,7 @@
+name: mnist
+params:
+  root: ${paths.data_dir}
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+  download: true

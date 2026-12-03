@@ -1,0 +1,43 @@
+defaults:
+- _self_
+- data: mnist
+- model: mnist
+- trainer: default
+- logger: default
+- paths: default
+- hydra: default
+- experiment: null
+experiment_name: mnist
+seed: 42
+loss:
+  name: cross_entropy
+  params: {}
+metrics:
+- name: accuracy
+  params: {}
+optimizer:
+  name: adamw
+  params:
+    lr: 0.001
+    weight_decay: 0.0
+scheduler:
+  enabled: false
+  name: cosine_annealing
+  params:
+    T_max: 10
+  interval: epoch
+checkpoint:
+  enabled: true
+  monitor: val/accuracy
+  mode: max
+  save_last: true
+  save_top_k: 1
+  save_every_n_epochs: null
+early_stopping:
+  enabled: true
+  monitor: val/accuracy
+  mode: max
+  patience: 5
+  min_delta: 0.0
+task_name: train
+ckpt_path: null

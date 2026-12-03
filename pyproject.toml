@@ -1,0 +1,32 @@
+[project]
+name = "pytorch-accelerator-template"
+version = "0.1.0"
+description = "A PyTorch + Hugging Face Accelerate + Hydra experiment template"
+requires-python = ">=3.10"
+dependencies = [
+  "accelerate>=1.13,<2",
+  "hydra-core>=1.3,<1.4",
+  "pyyaml>=6.0",
+  "torch>=2.6",
+  "torchvision",
+  "tensorboard>=2.14",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+whisper = ["transformers==5.17.0", "peft>=0.18.1,<0.19", "datasets>=4.8.2,<5", "soundfile>=0.13"]
+wandb = ["wandb>=0.18"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["src", "src.*", "configs"]
+
+[tool.setuptools.package-data]
+configs = ["*.yaml", "*/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

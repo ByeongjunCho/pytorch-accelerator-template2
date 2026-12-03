@@ -1,0 +1,12 @@
+max_epochs: 10
+mixed_precision: 'no'
+gradient_accumulation_steps: 1
+max_grad_norm: null
+deterministic: false
+limit_train_batches: 1.0
+limit_val_batches: 1.0
+limit_test_batches: 1.0
+validate_every_n_epochs: 1
+log_every_n_steps: 50
+test_after_fit: false
+cpu: false
